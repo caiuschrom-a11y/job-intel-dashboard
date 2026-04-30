@@ -1,0 +1,14 @@
+[project]
+name = "job-intel-dashboard"
+version = "0.1.0"
+description = "Job-market intelligence dashboard. Aggregates trends from apply/'s catalog: hot roles, salary deltas, ATS adoption shifts. Sells to recruiters/VCs/talent teams."
+requires-python = ">=3.11"
+dependencies = ["click>=8.1.0", "pydantic>=2.9.0", "pandas>=2.2.0", "fastapi>=0.115.0", "uvicorn[standard]>=0.32.0"]
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+[project.scripts]
+jobintel = "src.cli:cli"
